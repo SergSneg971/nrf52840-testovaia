@@ -27,7 +27,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.CCACHE_DIR }}
-          key: ccache-diag-${{ hashFiles('prj.conf', 'app.overlay', 'src/**') }}
+          key: ccache-diag-${{ hashFiles('prj.conf', 'pm_static.yml', 'app.overlay', 'src/**') }}
           restore-keys: |
             ccache-diag-
 
@@ -44,6 +44,7 @@ jobs:
 
           ccache -z
           west build -b adafruit_itsybitsy/nrf52840 "$GITHUB_WORKSPACE" -d build -- \
+            -DPM_STATIC_YML_FILE="$GITHUB_WORKSPACE/pm_static.yml" \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           ccache -s
