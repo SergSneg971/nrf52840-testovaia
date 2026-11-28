@@ -45,5 +45,5 @@ jobs:
         with:
           name: supermini-diag-firmware
           path: |
-            build/**/zephyr.hex
-            build/supermini_diag.uf2
+            build/zephyr/zephyr.uf2
+
