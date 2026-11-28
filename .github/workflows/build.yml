@@ -30,14 +30,12 @@ jobs:
           
           source /workdir/zephyr/zephyr-env.sh
 
-          west build -b promicro_nrf52840/nrf52840/uf2 "$GITHUB_WORKSPACE" -d build
+          west build -b adafruit_itsybitsy/nrf52840 "$GITHUB_WORKSPACE" -d build
 
-
-      - name: Convert HEX to Adafruit UF2
+      - name: Convert HEX to UF2
         shell: bash
         run: |
           HEX_FILE=$(find build -name "zephyr.hex" | head -n 1)
-          echo "Found HEX: $HEX_FILE"
           python3 /workdir/zephyr/scripts/build/uf2conv.py "$HEX_FILE" -c -f 0xADA52840 -o build/supermini_diag.uf2
 
       - name: Upload Firmware Artifacts
@@ -45,5 +43,4 @@ jobs:
         with:
           name: supermini-diag-firmware
           path: |
-            build/zephyr/zephyr.uf2
-
+            build/supermini_diag.uf2
