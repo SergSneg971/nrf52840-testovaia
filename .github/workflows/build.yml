@@ -21,7 +21,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          apt-get update && apt-get install -y --no-install-recommends ccache python3
+          apt-get update && apt-get install -y --no-install-recommends ccache libyaml-0-2 wget python3
 
       - name: Cache ccache
         uses: actions/cache@v4
@@ -43,21 +43,22 @@ jobs:
           source /workdir/zephyr/zephyr-env.sh
 
           ccache -z
-          west build -b adafruit_itsybitsy/nrf52840 "$GITHUB_WORKSPACE" -d build -- \
+          west build -b adafruit_itsybitsy/nrf52840 "$GITHUB_WORKSPACE" -d build --no-sysbuild -- \
             -DPM_STATIC_YML_FILE="$GITHUB_WORKSPACE/pm_static.yml" \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+
           ccache -s
 
-      - name: Convert HEX to UF2
+      - name: Convert HEX to Adafruit UF2
         shell: bash
         run: |
-          HEX_FILE=$(find build -name "zephyr.hex" | head -n 1)
-          python3 /workdir/zephyr/scripts/build/uf2conv.py "$HEX_FILE" -c -f 0xADA52840 -o build/supermini_diag.uf2
+          python3 /workdir/zephyr/scripts/build/uf2conv.py build/zephyr/zephyr.hex -c -f 0xADA52840 -o build/supermini_diag.uf2
 
       - name: Upload Firmware Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: supermini-diag-firmware
           path: |
+            build/zephyr/zephyr.hex
             build/supermini_diag.uf2
