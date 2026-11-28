@@ -30,7 +30,8 @@ jobs:
           
           source /workdir/zephyr/zephyr-env.sh
 
-          west build -b adafruit_itsybitsy/nrf52840 "$GITHUB_WORKSPACE" -d build
+          west build -b promicro_nrf52840/nrf52840/uf2 "$GITHUB_WORKSPACE" -d build
+
 
       - name: Convert HEX to Adafruit UF2
         shell: bash
